@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# darts-checkout
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project was built by [Stefan Klinkusch](https://sklinkusch.vercel.app) with help of GitHub Copilot. It features a calculator to find a fast combination to checkout a certain number of points on a Darts board. The
+last dart has to be thrown into a double field (D1,...,D20,Bull).
 
-Currently, two official plugins are available:
+## Cloning the repository, installing dependencies
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Be sure to use nodeJS v26 (lts/lithium) for the installation. In this example, nvm is used to fulfill this requirement. A configuration file is included in the repository.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+git clone git@github.com:sklinkusch/darts-checkout.git
+cd darts-checkout
+nvm use lts/lithium
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Running the project locally
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+Open a browser at [http://localhost:5173](http://localhost:5173).
+
+## Building the project
+
+```bash
+npm run build
+```
+
+## Running tests
+
+There are three types of tests in the project: unit tests, integration tests, and end-to-end tests.
+
+### Running unit tests
+
+```bash
+npm run test:unit
+```
+
+### Running integration tests
+
+```bash
+npm run test:integration
+```
+
+### Running end-to-end tests
+
+```bash
+npm run test:e2e
+```
+
+## Deploying the app
+
+```bash
+npm run deploy
 ```
